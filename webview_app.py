@@ -17,7 +17,8 @@ from pathlib import Path
 
 def _bootstrap(extension_root: Path) -> None:
     vendor = extension_root / "_vendor"
-    for path in (extension_root, vendor):
+    abi_vendor = extension_root / "_vendor_abi" / f"cp{sys.version_info.major}{sys.version_info.minor}"
+    for path in (extension_root, vendor, abi_vendor):
         value = str(path)
         if value not in sys.path:
             sys.path.insert(0, value)
@@ -468,8 +469,9 @@ class Pixal3DApi:
         Path(output).parent.mkdir(parents=True, exist_ok=True)
 
         env = os.environ.copy()
+        abi_vendor = self.extension_root / "_vendor_abi" / f"cp{sys.version_info.major}{sys.version_info.minor}"
         env["PYTHONPATH"] = os.pathsep.join(
-            [str(self.extension_root / "_vendor"), str(self.extension_root), env.get("PYTHONPATH", "")]
+            [str(abi_vendor), str(self.extension_root / "_vendor"), str(self.extension_root), env.get("PYTHONPATH", "")]
         )
         env.setdefault("OPENCV_IO_ENABLE_OPENEXR", "1")
         env.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")

@@ -22,6 +22,7 @@ copyright = [
 ]
 
 wheels = [
+  "./wheels/cffi-2.0.0-cp313-cp313-win_amd64.whl",
   "./wheels/cffi-1.17.1-cp311-cp311-macosx_10_9_x86_64.whl",
   "./wheels/cffi-2.0.0-cp311-cp311-macosx_11_0_arm64.whl",
   "./wheels/pycparser-2.23-py3-none-any.whl",
@@ -91,7 +92,6 @@ wheels = [
   "./wheels/cache_metal/safetensors-0.7.0-cp38-abi3-macosx_11_0_arm64.whl",
   "./wheels/cache_metal/scipy-1.17.1-cp311-cp311-macosx_14_0_arm64.whl",
   "./wheels/cache_metal/semantic_version-2.10.0-py2.py3-none-any.whl",
-  "./wheels/cache_metal/setuptools-81.0.0-py3-none-any.whl",
   "./wheels/cache_metal/shellingham-1.5.4-py2.py3-none-any.whl",
   "./wheels/cache_metal/six-1.17.0-py2.py3-none-any.whl",
   "./wheels/cache_metal/starlette-0.52.1-py3-none-any.whl",

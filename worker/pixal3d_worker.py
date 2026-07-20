@@ -11,7 +11,8 @@ from pathlib import Path
 def _bootstrap() -> Path:
     root = Path(__file__).resolve().parents[1]
     vendor = root / "_vendor"
-    for path in (root, vendor):
+    abi_vendor = root / "_vendor_abi" / f"cp{sys.version_info.major}{sys.version_info.minor}"
+    for path in (root, vendor, abi_vendor):
         value = str(path)
         if value not in sys.path:
             sys.path.insert(0, value)

@@ -250,6 +250,10 @@ def vendor_dir() -> Path:
     return extension_root() / "_vendor"
 
 
+def abi_vendor_dir() -> Path:
+    return extension_root() / "_vendor_abi" / f"cp{sys.version_info.major}{sys.version_info.minor}"
+
+
 def wheels_dir() -> Path:
     return extension_root() / "wheels"
 
@@ -293,6 +297,13 @@ def ensure_runtime_paths() -> None:
         if vendor_value in sys.path:
             sys.path.remove(vendor_value)
         sys.path.insert(0, vendor_value)
+    abi_path = abi_vendor_dir()
+    if abi_path.is_dir():
+        site.addsitedir(str(abi_path))
+        abi_value = str(abi_path)
+        if abi_value in sys.path:
+            sys.path.remove(abi_value)
+        sys.path.insert(0, abi_value)
     configure_windows_triton_environment(os.environ)
     configure_windows_native_dll_directories()
     patch_windows_triton_python_dev_paths()
@@ -302,6 +313,7 @@ def configure_windows_native_dll_directories() -> None:
     if platform.system().lower() != "windows" or not hasattr(os, "add_dll_directory"):
         return
     dll_dirs = (
+        abi_vendor_dir(),
         vendor_dir(),
         vendor_dir() / "torch" / "lib",
         vendor_dir() / "triton" / "backends" / "nvidia" / "bin",
